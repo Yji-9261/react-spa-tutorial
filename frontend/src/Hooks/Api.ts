@@ -13,7 +13,8 @@ const useApi = axios.create({
 
 // axios通信の失敗時のエラーハンドリング定義
 useApi.interceptors.response.use(
-  (response) => response, //正常時はレスポンスをそのまま返す
+  //正常時はレスポンスをそのまま返す
+  (response) => response,
 
   // エラー時は各ステータスコードに応じて処理を分岐
   async (error) => {
@@ -27,7 +28,7 @@ useApi.interceptors.response.use(
 
       try {
         // CSRFトークンをリフレッシュするためのリクエストを送信
-        // 無限ループ対策を機能させるために、axiosのインスタンスから直接使用する
+        // 無限ループ対策を機能させるために、axiosのインスタンスからリクエストを送る
         await axios.get(CSRF_COOKIE_PATH, {
           baseURL: useApi.defaults.baseURL,
           withCredentials: true,

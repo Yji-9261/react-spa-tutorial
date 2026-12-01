@@ -16,9 +16,10 @@ class ItemUserSeeder extends Seeder
         $ownedItems01 = $items->pluck('id')->values();
         $ownedItems02 = [];
 
-        // dd($ownedItems01);
-
-        User::findOrFail(1)->items()->sync($ownedItems01);
+         // ランダムに1000件生成
+        User::findOrFail(1)->items()->attach(
+            fake()->randomElements($ownedItems01, 1000, true)
+        );
         User::findOrFail(2)->items()->sync($ownedItems02);
     }
 }
