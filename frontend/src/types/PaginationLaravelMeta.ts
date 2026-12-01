@@ -1,6 +1,3 @@
-// Laravel Pagination Json Response
-//export type Pagination<T> = {
-//    data: T[];
 export type PaginationLaravelMeta = {
     current_page: number
     last_page: number

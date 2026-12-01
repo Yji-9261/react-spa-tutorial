@@ -15,8 +15,6 @@ export function ProtectedRoute() {
   // 認証状態をサーバーに再確認する仕様とする
   useEffect(() => {
     const checkAuth = async () => {
-      console.log("Checking authentication status...");
-
       try {
         const response = await useApi.get<UserData>("/api/v1/user");
 

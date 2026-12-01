@@ -39,12 +39,12 @@ export function LogedinRoute() {
     checkAuth();
   }, [login, logout]);
 
-  // 認証状態trueならOutletを返す。falseならログイン画面にリダイレクトする。
+  // ログイン済みならホーム画面にリダイレクトする
   if (isAuthenticated) {
     return <Navigate to="/home" replace />;
   }
 
-  // 認証確認中なら、ユーザー認証確認中のメッセージを表示する
+  // サーバー認証問い合わせ中なら、メッセージを表示する
   if (isSessionChecking) {
     return (
       <div className="flex items-center justify-center h-screen">

@@ -1,6 +1,5 @@
 // src/store/authStore.js
 import { create } from "zustand";
-//import { persist, createJSONStorage } from 'zustand/middleware';
 import type { UserData } from "../types/User";
 
 type AuthState = {
@@ -18,9 +17,18 @@ export const useAuth = create<AuthState>((set) => ({
 
   // ログイン完了処理
   login: (userData: UserData) => {
-    set({ user: userData, isAuthenticated: true, isLoading: false });
+    set({
+      user: userData,
+      isAuthenticated: true,
+      isLoading: false,
+    });
   },
 
   // ログアウト完了処理
-  logout: () => set({ user: null, isAuthenticated: false, isLoading: false }),
+  logout: () =>
+    set({
+      user: null,
+      isAuthenticated: false,
+      isLoading: false,
+    }),
 }));

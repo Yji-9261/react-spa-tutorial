@@ -13,7 +13,7 @@ const useApi = axios.create({
 
 // axios通信の失敗時のエラーハンドリング定義
 useApi.interceptors.response.use(
-  //正常時はレスポンスをそのまま返す
+  // 正常時はレスポンスをそのまま返す
   (response) => response,
 
   // エラー時は各ステータスコードに応じて処理を分岐
