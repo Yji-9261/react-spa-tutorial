@@ -18,10 +18,11 @@ export default function Login() {
   const { login } = useAuth();
   const loadingDialogRef = useRef<HTMLDialogElement>(null);
 
+  // ログインボタンクリック時の処理
   const handleLoginClick = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    // 通信中モーダルウィンドウを出し、ボタンの入力を無効化する
+    // 通信中モーダルウィンドウを出し、通信中ならボタンの入力を無効化する
     loadingDialogRef.current?.showModal();
 
     // 前回の送信エラーメッセージをクリア

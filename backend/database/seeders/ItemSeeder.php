@@ -12,7 +12,7 @@ class ItemSeeder extends Seeder
      */
     public function run(): void {
         $items = [
-            [['name' => '木の剣'], ['rarity' => 1,'image_url' => '/images/item-n.png']],
+            [['name' => '木の剣'], ['rarity' => 1, 'image_url' => '/images/item-n.png']],
             [['name' => '布の服'], ['rarity' => 1, 'image_url' => '/images/item-n.png']],
             [['name' => '木の盾'], ['rarity' => 1, 'image_url' => '/images/item-n.png']],
             [['name' => '薬草'], ['rarity' => 1, 'image_url' => '/images/item-n.png']],

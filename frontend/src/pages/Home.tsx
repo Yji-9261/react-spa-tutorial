@@ -8,10 +8,10 @@ import axios from "axios";
 import LoadingDialog from "../components/LoadingDialog";
 import { useAuth } from "../Hooks/Auth";
 
+
 export default function Home() {
   const navigate = useNavigate();
   const [errorMessage, setErrorMessage] = useState("");
-  const [gachaItems, setGachaItems] = useState<GachaItem[] | null>(null);
   const itemsDialogRef = useRef<HTMLDialogElement>(null);
   const loadingDialogRef = useRef<HTMLDialogElement>(null);
   const { user, logout } = useAuth();
@@ -43,12 +43,17 @@ export default function Home() {
     loadingDialogRef.current?.showModal();
 
     try {
-      // すでにアイテム一覧が取得済みの場合は、APIを実行せずにサブウィンドウを表示する
-      if (gachaItems === null) {
-        // アイテム一覧取得API実行し、返ってきたjsonをGacahItemに変換
-        const response = await useApi.get("/api/v1/items");
-        setGachaItems(response.data.data);
-      }
+      // // すでにアイテム一覧が取得済みの場合は、APIを実行せずにサブウィンドウを表示する
+      // if (gachaItems === null) {
+
+      //   // アイテム一覧取得APIを実行し、返ってきたjsonをGacahItemに変換
+      //   const response = await useApi.get(baseUrl);
+      //   setGachaItems(response.data.data);
+      //   setPagination({
+      //     ...response.data.meta,
+      //     base_url: baseUrl
+      //   });
+      // }
       // サブウィンドウを表示
       itemsDialogRef.current?.showModal();
     } catch (e) {
@@ -84,7 +89,7 @@ export default function Home() {
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-slate-100 px-4 py-10">
-      <ItemsDialog items={gachaItems ?? []} ref={itemsDialogRef} />
+      <ItemsDialog ref={itemsDialogRef}/>
       <LoadingDialog ref={loadingDialogRef} />
 
       <div className="flex flex-col items-center gap-4">

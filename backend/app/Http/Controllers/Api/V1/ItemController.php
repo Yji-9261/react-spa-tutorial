@@ -15,6 +15,7 @@ class ItemController extends Controller
      */
     public function index(Request $request) {
         $items = $request->user()->items()->latest('item_user.id')->paginate(50);
+
         return ItemResource::collection($items);
     }
 
@@ -22,9 +23,10 @@ class ItemController extends Controller
      * POST api/v1/lottery ガチャ抽選処理
      */
     public function store(Request $request) {
-        $itemResult = DB::transaction(function () use($request){
+        $itemResult = DB::transaction(function () use ($request) {
             $item = $this->draw();
             $request->user()->items()->attach($item->id);
+
             return $item;
         });
 
